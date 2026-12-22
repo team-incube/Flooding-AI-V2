@@ -1,0 +1,17 @@
+{
+  "obot_template_version": "1.0.0",
+  "slug": "flooding-rag",
+  "embedding_mode": "obot",
+  "embedding_model": "obot-embed",
+  "dim": 1024,
+  "normalized": true,
+  "content_hash": "cfeebeeb190a678ed69c748b5f9c760357cf248080c44e0180c1916858798f04",
+  "chunk_count": 13,
+  "shards": [
+    {
+      "file": "embeddings-000.f16.npy",
+      "rows": 13,
+      "sha256": "833c845583ce4bd79e78a8b08bc4c760ec3326750c06249434403abf61d9be82"
+    }
+  ]
+}

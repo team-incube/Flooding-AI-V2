@@ -1,0 +1,15 @@
+{
+  "id_field": "id",
+  "text_fields": ["title", "content", "steps", "keywords", "notes", "location", "search.description", "search.how_to", "apply.steps", "apply.notes", "establishment.description", "establishment.notes", "features", "dark_mode.description", "dark_mode.how_to", "dark_mode.notes", "items", "principles", "detail_info", "management_by_role", "roles", "cards", "sidebar_menus", "methods", "periods", "floors", "filters"],
+  "numeric_fields": [],
+  "filter_fields": ["title", "location", "apply_time", "accessible_roles"],
+  "display_fields": ["title", "location", "apply_time", "content", "steps", "notes"],
+  "doc_summary": "\ud559\uad50 \uae30\uc219\uc0ac\u00b7\ud559\uad50\u00b7\ub3d9\uc544\ub9ac \uc11c\ube44\uc2a4 Flooding\uc758 \uc0ac\uc6a9 \uc548\ub0b4 \ubb38\uc11c\ub85c, \ub85c\uadf8\uc778, \ud654\uba74 \uad6c\uc131, \uad8c\ud55c, \uc790\uc2b5\u00b7\uc548\ub9c8\uc758\uc790\u00b7\uae30\uc0c1\uc74c\uc545 \uc2e0\uccad, \ud648\ubca0\uc774\uc2a4 \uc608\uc57d, \ub3d9\uc544\ub9ac, \ud559\uc0dd\uad00\ub9ac, \uc124\uc815, FAQ\ub97c \ub2f4\uace0 \uc788\uc2b5\ub2c8\ub2e4.",
+  "default_top_k": 4,
+  "query_task": "Find the Flooding service guide entry that explains how to use a feature, its location, apply time, required role, or notes.",
+  "slug": "flooding-rag",
+  "document": "flooding_rag.json",
+  "obot_template_version": "1.0.0",
+  "config_source": "claude",
+  "obot_base_url": "https://obot.https.gsmsv.site/api/v1"
+}
