@@ -3,6 +3,19 @@ name: Deploy
 on:
   push:
     branches: [main]
+    # 앱과 상관없는 파일(문서, 도구 설정)만 바뀌면 배포하지 않는다
+    paths:
+      - app/**
+      - obot_rag/**
+      - pyproject.toml
+      - uv.lock
+      - Dockerfile
+      - .dockerignore
+      - .github/workflows/deploy.yml
+
+# 연달아 병합돼도 순서대로 하나씩 배포한다
+concurrency:
+  group: deploy
 
 permissions:
   contents: read
@@ -33,3 +46,33 @@ jobs:
           context: .
           push: true
           tags: ghcr.io/team-incube/flooding-ai:${{ steps.meta.outputs.tag }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: DevOps 저장소 받기
+        uses: actions/checkout@v4
+        with:
+          repository: team-incube/Flooding-DevOps-V2
+          ref: main
+          token: ${{ secrets.INFRA_REPO_TOKEN }}
+
+      - name: 이미지 태그 변경
+        env:
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          FILE=helm/flooding-ai/values.yaml
+          sed -i "s|^  tag:.*|  tag: \"${TAG}\"|" "$FILE"
+          grep -qF "  tag: \"${TAG}\"" "$FILE"
+
+          if git diff --quiet; then
+            echo "이미 ${TAG} 입니다."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update flooding-ai image tag to ${TAG}" -- "$FILE"
+          git pull --rebase origin main
+          git push origin HEAD:main
